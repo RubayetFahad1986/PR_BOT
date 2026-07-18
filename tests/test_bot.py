@@ -7,7 +7,6 @@ bot MUST flag; clean_pr.diff must pass cleanly.
 
 from pathlib import Path
 
-import pytest
 
 from bot.explore import explore_diff
 from bot.orchestrator import format_report, review_diff
@@ -18,6 +17,7 @@ CLEAN = (FIXTURES / "clean_pr.diff").read_text()
 
 
 # ---- Explore subagent (Step 4) ----
+
 
 def test_explore_finds_changed_files():
     ctx = explore_diff(BUGGY)
@@ -36,6 +36,7 @@ def test_explore_summary_is_compact():
 
 
 # ---- Review subagents (Step 5) ----
+
 
 def _messages(diff):
     return " | ".join(f.message for f in review_diff(diff))
@@ -75,6 +76,7 @@ def test_clean_pr_with_tests_not_flagged_for_coverage():
 
 
 # ---- Report format (Step 10 posts this as the PR comment) ----
+
 
 def test_report_is_markdown_with_counts():
     report = format_report(BUGGY)

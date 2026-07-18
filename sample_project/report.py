@@ -24,10 +24,7 @@ DISCOUNT_RATE = 0.10
 
 
 def _parse_items(rows: list[dict]) -> list[LineItem]:
-    return [
-        LineItem(row["name"], int(row["qty"]), float(row["price"]))
-        for row in rows
-    ]
+    return [LineItem(row["name"], int(row["qty"]), float(row["price"])) for row in rows]
 
 
 def _subtotal(items: list[LineItem]) -> float:
