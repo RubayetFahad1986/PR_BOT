@@ -1,0 +1,50 @@
+From Review Logic to a Deployed PR Bot
+Follow each step in order. The goal is to build PR review logic using subagents, then deploy it as a live bot in a GitHub Actions CI/CD pipeline.
+
+Step 1: Set up the target repository
+
+Choose or create a GitHub repository with some real code and an existing test suite. This is the repo your PR review bot will analyze. Make sure you can open pull requests against it for later testing.
+
+Step 2: Define the review logic
+
+Write down clearly what your bot should check in a pull request — for example logic errors, missing tests, security issues, and style problems. A precise definition of “good review” is what keeps the bot useful instead of noisy.
+
+Step 3: Design the subagent architecture
+
+Sketch how you will split the work across subagents: an Explore subagent to gather context, a Plan subagent to decide what to review, and one or more custom subagents to perform focused checks. Explain why each one exists.
+
+Step 4: Build the Explore subagent
+
+Implement the Explore subagent so it investigates the changed files and gathers the context needed for a review, without flooding the main session. Confirm it returns a useful, focused summary of the PR.
+
+Step 5: Build the review subagents
+
+Implement your custom review subagent(s) that take the explored context and produce structured review feedback against your Step 2 criteria. Keep each subagent narrow so its output stays sharp and easy to verify.
+
+Step 6: Apply a context management strategy
+
+Document how you keep the work within the context window — for example summarizing, compacting, or passing only relevant files between subagents. Show that you thought about context as a limited resource.
+
+Step 7: Use Test-Driven Development
+
+Write tests that define what correct bot behavior looks like (for example, that it flags a known bug in a sample PR). Then build or refine the bot until those tests pass. Save your tests as part of the submission.
+
+Step 8: Refactor legacy code
+
+Pick a messy or legacy part of the target repo (or your bot) and refactor it to be cleaner and more maintainable without changing its behavior. Use your tests to confirm nothing broke.
+
+Step 9: Run background or parallel sessions
+
+Use background tasks or parallel sessions to run longer checks without blocking your main work — for example reviewing multiple files at once. Note how this improved your workflow speed.
+
+Step 10: Set up the GitHub Actions workflow
+
+Create a GitHub Actions workflow that triggers your bot when a pull request is opened. Configure it to run the review logic and post results. Keep secrets and permissions handled safely.
+
+Step 11: Add auto-fix and issue triage
+
+Extend the bot so it can attempt to auto-fix failing tests where safe, and automatically triage incoming issues (labeling or prioritizing them). Clearly mark which actions are automatic and which need human approval.
+
+Step 12: Test on a live PR and submit
+
+Open a real pull request and let the bot run end to end through GitHub Actions. Then submit a document containing: (a) your review logic definition, (b) your subagent architecture, (c) your context management strategy, (d) your TDD tests, (e) your refactoring notes, (f) your GitHub Actions workflow file, and (g) screenshots of the bot's review on the live PR plus your auto-fix and triage results.

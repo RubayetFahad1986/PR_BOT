@@ -1,0 +1,12 @@
+diff --git a/sample_project/calculator.py b/sample_project/calculator.py
+--- a/sample_project/calculator.py
++++ b/sample_project/calculator.py
+@@ -20,3 +20,8 @@
++def negate(a: float) -> float:
++    return -a
+diff --git a/tests/test_sample_project.py b/tests/test_sample_project.py
+--- a/tests/test_sample_project.py
++++ b/tests/test_sample_project.py
+@@ -30,3 +30,6 @@
++def test_negate():
++    assert calculator.negate(5) == -5

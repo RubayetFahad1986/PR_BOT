@@ -1,0 +1,48 @@
+name: Auto-Fix Failing Tests
+
+# AUTOMATIC: runs the fix and opens a PR.
+# HUMAN APPROVAL: the fix PR must be reviewed and merged by a human —
+# the bot never pushes to main.
+
+on:
+  workflow_run:
+    workflows: ["PR Review Bot"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-fix:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Attempt safe auto-fixes (formatting/lint only)
+        run: |
+          pip install ruff
+          # SAFE subset only: import sorting + auto-fixable lint rules.
+          # Logic changes are never auto-fixed.
+          ruff check --fix --exit-zero bot sample_project tests
+          ruff format bot sample_project tests
+
+      - name: Verify tests still pass after fixes
+        run: |
+          pip install pytest
+          python -m pytest tests -q
+
+      - name: Open a fix PR for human review
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: bot/auto-fix
+          title: "🤖 Auto-fix: safe lint/format fixes"
+          body: |
+            Automatic safe fixes from the review bot.
+            **Requires human approval before merge** — the bot never merges.
+          commit-message: "bot: apply safe auto-fixes"
